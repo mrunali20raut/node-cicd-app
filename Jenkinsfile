@@ -11,14 +11,14 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'npm install'
+                bat 'npm install'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh '''
-                pm2 stop node-app || true
+                bat '''
+                pm2 stop node-app || exit 0
                 pm2 start app.js --name node-app
                 '''
             }
